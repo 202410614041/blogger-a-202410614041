@@ -1,4 +1,4 @@
-# Blogger Uygulaması
+# Blogger Web Uygulaması
 
 Bu proje, Ruby on Rails kullanılarak geliştirilmiş Medium benzeri bir blog uygulamasıdır.  
 Kullanıcılar hesap oluşturabilir, yazı yazabilir, yayınlayabilir.
