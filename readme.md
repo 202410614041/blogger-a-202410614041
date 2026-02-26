@@ -42,7 +42,7 @@ Bu uygulamanın amacı:
 
 ```bash
 #  Projeyi klonlayın:
-git clone <repo-link>
+git clone https://github.com/10develop/git-a-202410614041.git
 cd proje-adi
 
 # Gerekli gem’leri yükleyin:
