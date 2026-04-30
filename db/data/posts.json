@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Rails Öğreniyorum",
+    "article": "Rails öğrenmeye giriş. MVC yapısını anlamaya çalışıyorum.",
+    "status": "draft"
+  },
+  {
+    "title": "ActiveRecord ile Veritabanı İşlemleri",
+    "article": "ActiveRecord ile veritabanı işlemleri oldukça pratik.",
+    "status": "published"
+  },
+  {
+    "title": "Scope Kullanımı",
+    "article": "Scope kullanımı ile sorgular daha okunabilir hale geliyor.",
+    "status": "published"
+  },
+  {
+    "title": "Enum ile Status Yönetimi",
+    "article": "Enum yapısı ile status yönetimi çok daha kolay.",
+    "status": "inactive"
+  },
+  {
+    "title": "Controller ve Params İlişkisi",
+    "article": "Controller ve params ilişkisini anlamak önemli.",
+    "status": "draft"
+  },
+  {
+    "title": "Validations ile Veri Doğrulama",
+    "article": "Validations ile veri doğrulama işlemleri yapılır.",
+    "status": "published"
+  }
+]
