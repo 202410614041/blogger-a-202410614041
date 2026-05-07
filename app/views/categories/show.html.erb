@@ -1,0 +1,54 @@
+<% content_for :title, @category.name %>
+
+<div class="container py-5">
+  <div class="d-flex align-items-center gap-3 mb-2">
+    <span class="badge bg-dark fs-6"><%= @category.code %></span>
+    <h1 class="fw-bold mb-0"><%= @category.name %></h1>
+  </div>
+  <div class="d-flex gap-2 mb-5">
+    <%= link_to "← Geri Dön", categories_path, class: "btn btn-outline-secondary btn-sm" %>
+    <%= link_to "Düzenle", edit_category_path(@category), class: "btn btn-outline-dark btn-sm" %>
+    <%= button_to "Sil", @category, method: :delete, data: { turbo_confirm: "Bu kategoriyi silmek istediğine emin misin?" }, class: "btn btn-outline-danger btn-sm" %>
+  </div>
+
+  <h4 class="fw-bold mb-4">Bu Kategorideki Yazılar
+    <span class="badge bg-secondary ms-2"><%= @category.posts.count %></span>
+  </h4>
+
+  <% if @category.posts.any? %>
+    <div class="row g-4">
+      <% @category.posts.each do |post| %>
+        <%
+          badge_class = case post.status
+          when "published" then "bg-success"
+          when "draft" then "bg-secondary"
+          else "bg-warning text-dark"
+          end
+          badge_text = case post.status
+          when "published" then "Yayında"
+          when "draft" then "Taslak"
+          else "Pasif"
+          end
+        %>
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+              <span class="badge <%= badge_class %> mb-2"><%= badge_text %></span>
+              <h5 class="card-title fw-bold"><%= post.title %></h5>
+              <p class="card-text text-muted"><%= truncate(post.article, length: 100) %></p>
+            </div>
+            <div class="card-footer bg-transparent border-top d-flex gap-2">
+              <%= link_to "Görüntüle", post_path(post), class: "btn btn-sm btn-dark" %>
+              <%= link_to "Düzenle", edit_post_path(post), class: "btn btn-sm btn-outline-secondary" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="text-center py-5 text-muted border rounded">
+      <p class="fs-5 mb-2">Bu kategoride henüz yazı yok.</p>
+      <%= link_to "Yeni yazı ekle →", new_post_path, class: "btn btn-dark btn-sm" %>
+    </div>
+  <% end %>
+</div>

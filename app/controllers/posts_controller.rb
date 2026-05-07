@@ -40,7 +40,7 @@ class PostsController < ApplicationController
 
   private
   def post_params
-    params.require(:post).permit(:title, :article, :status)
+    params.require(:post).permit(:title, :article, :status, category_ids: [])
   end
 
   def set_post

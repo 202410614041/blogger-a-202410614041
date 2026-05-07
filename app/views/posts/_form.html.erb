@@ -15,6 +15,34 @@
           <%= form.label :status, "Durum", class: "form-label fw-semibold" %>
           <%= form.select :status, [["Taslak", "draft"], ["Yayında", "published"], ["Pasif", "inactive"]], {}, class: "form-select" %>
         </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Kategori</label>
+          <div class="border rounded p-3 bg-light">
+            <% if Category.any? %>
+              <div class="row g-2">
+                <% Category.all.each do |category| %>
+                  <div class="col-md-4">
+                    <div class="form-check">
+                      <%= check_box_tag "post[category_ids][]", category.id,
+                          @post.category_ids.include?(category.id),
+                          id: "category_#{category.id}",
+                          class: "form-check-input" %>
+                      <label class="form-check-label" for="category_<%= category.id %>">
+                        <span class="badge bg-dark me-1"><%= category.code %></span>
+                        <%= category.name %>
+                      </label>
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+            <% else %>
+              <p class="text-muted mb-0 small">
+                Henüz kategori yok.
+                <%= link_to "Kategori ekle →", new_category_path, class: "text-dark" %>
+              </p>
+            <% end %>
+          </div>
+        </div>
         <div class="d-flex gap-2">
           <%= form.submit "Kaydet", class: "btn btn-dark btn-lg px-5" %>
           <%= link_to "İptal", posts_path, class: "btn btn-outline-secondary btn-lg" %>

@@ -1,0 +1,38 @@
+<% content_for :title, @project.name %>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <%
+            badge_class = case @project.status
+            when "active" then "bg-success"
+            when "completed" then "bg-primary"
+            else "bg-secondary"
+            end
+            badge_text = case @project.status
+            when "active" then "Aktif"
+            when "completed" then "Tamamlandı"
+            else "Arşivlendi"
+            end
+          %>
+          <span class="badge <%= badge_class %> mb-3 fs-6"><%= badge_text %></span>
+          <h1 class="fw-bold mb-3"><%= @project.name %></h1>
+          <p class="fs-5 text-muted lh-lg"><%= @project.description %></p>
+          <% if @project.url.present? %>
+            <a href="<%= @project.url %>" target="_blank" class="btn btn-outline-dark mt-2">
+              🔗 Projeye Git
+            </a>
+          <% end %>
+          <hr class="mt-4">
+          <div class="d-flex gap-2 mt-3">
+            <%= link_to "← Geri Dön", projects_path, class: "btn btn-outline-secondary" %>
+            <%= link_to "Düzenle", edit_project_path(@project), class: "btn btn-outline-dark" %>
+            <%= button_to "Sil", @project, method: :delete, data: { turbo_confirm: "Bu projeyi silmek istediğine emin misin?" }, class: "btn btn-outline-danger" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

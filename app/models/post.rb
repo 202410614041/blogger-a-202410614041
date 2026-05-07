@@ -4,4 +4,5 @@ class Post < ApplicationRecord
         published: 1,
         inactive: 2
     }
+    has_and_belongs_to_many :categories
 end
