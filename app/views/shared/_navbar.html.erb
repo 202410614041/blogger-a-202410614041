@@ -5,25 +5,73 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
+      <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item">
-          <%= link_to "Ana Sayfa", root_path, class: "nav-link" %>
+          <%= link_to t("navbar.home"), root_path, class: "nav-link" %>
         </li>
         <li class="nav-item">
-          <%= link_to "Yazılar", posts_path, class: "nav-link" %>
+          <%= link_to t("navbar.posts"), posts_path, class: "nav-link" %>
         </li>
         <li class="nav-item">
-          <%= link_to "Projelerim", projects_path, class: "nav-link" %>
+          <%= link_to t("navbar.projects"), projects_path, class: "nav-link" %>
         </li>
         <li class="nav-item">
-          <%= link_to "Kategoriler", categories_path, class: "nav-link" %>
+          <%= link_to t("navbar.categories"), categories_path, class: "nav-link" %>
         </li>
         <li class="nav-item">
-          <%= link_to "Hakkında", about_path, class: "nav-link" %>
+          <%= link_to t("navbar.about"), about_path, class: "nav-link" %>
         </li>
-        <li class="nav-item">
-          <%= link_to "Yeni Yazı", new_post_path, class: "btn btn-outline-light ms-2" %>
+
+        <!-- Dil seçici -->
+        <li class="nav-item dropdown me-2">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+            <%= I18n.locale == :tr ? "🇹🇷 TR" : "🇬🇧 EN" %>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><%= link_to "🇹🇷 Türkçe", url_for(locale: :tr), class: "dropdown-item #{I18n.locale == :tr ? 'active' : ''}" %></li>
+            <li><%= link_to "🇬🇧 English", url_for(locale: :en), class: "dropdown-item #{I18n.locale == :en ? 'active' : ''}" %></li>
+          </ul>
         </li>
+
+        <% if user_signed_in? %>
+          <!-- Yeni Yazı butonu -->
+          <li class="nav-item me-2">
+            <%= link_to t("navbar.new_post"), new_post_path, class: "btn btn-outline-light btn-sm" %>
+          </li>
+          <!-- Kullanıcı dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button" data-bs-toggle="dropdown">
+              <span class="bg-secondary rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+                    style="width:32px;height:32px;font-size:13px;">
+                <%= current_user.username[0].upcase %>
+              </span>
+              <span class="text-white"><%= current_user.username %></span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <span class="dropdown-item-text text-muted small">
+                  <%= current_user.fullname %>
+                </span>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <% if current_user.admin? %>
+                <li><%= link_to "⚙️ Admin Paneli", admin_users_path, class: "dropdown-item" %></li>
+                <li><hr class="dropdown-divider"></li>
+              <% end %>
+              <li><%= link_to "Profili Düzenle", edit_user_registration_path, class: "dropdown-item" %></li>
+              <li>
+                <%= button_to "Çıkış Yap", destroy_user_session_path, method: :delete, class: "dropdown-item text-danger border-0 bg-transparent w-100 text-start" %>
+              </li>
+            </ul>
+          </li>
+        <% else %>
+          <li class="nav-item">
+            <%= link_to "Giriş Yap", new_user_session_path, class: "btn btn-outline-light btn-sm me-2" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Kayıt Ol", new_user_registration_path, class: "btn btn-light btn-sm" %>
+          </li>
+        <% end %>
       </ul>
     </div>
   </div>

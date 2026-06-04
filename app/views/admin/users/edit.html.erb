@@ -1,0 +1,65 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="d-flex align-items-center gap-2 mb-4">
+        <%= link_to "← Geri", admin_user_path(@user), class: "btn btn-outline-secondary btn-sm" %>
+        <h1 class="fw-bold mb-0 ms-2">Kullanıcıyı Düzenle</h1>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <%= form_with model: @user, url: admin_user_path(@user), method: :patch do |f| %>
+            <% if @user.errors.any? %>
+              <div class="alert alert-danger">
+                <ul class="mb-0">
+                  <% @user.errors.full_messages.each do |msg| %>
+                    <li><%= msg %></li>
+                  <% end %>
+                </ul>
+              </div>
+            <% end %>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <%= f.label :firstname, "Ad", class: "form-label fw-semibold" %>
+                <%= f.text_field :firstname, class: "form-control" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :lastname, "Soyad", class: "form-label fw-semibold" %>
+                <%= f.text_field :lastname, class: "form-control" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :username, "Kullanıcı Adı", class: "form-label fw-semibold" %>
+                <%= f.text_field :username, class: "form-control" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :email, "E-posta", class: "form-label fw-semibold" %>
+                <%= f.email_field :email, class: "form-control" %>
+              </div>
+              <div class="col-md-4">
+                <%= f.label :role, "Rol", class: "form-label fw-semibold" %>
+                <%= f.select :role, [["Rol Yok", nil], ["Editor", "editor"], ["Admin", "admin"]], { include_blank: false }, class: "form-select" %>
+              </div>
+              <div class="col-md-4">
+                <%= f.label :gender, "Cinsiyet", class: "form-label fw-semibold" %>
+                <%= f.select :gender, [["Belirtilmemiş", "secret"], ["Erkek", "male"], ["Kadın", "female"]], {}, class: "form-select" %>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Durum</label>
+                <div class="form-check form-switch mt-2">
+                  <%= f.check_box :active, class: "form-check-input", role: "switch", id: "activeSwitch" %>
+                  <label class="form-check-label" for="activeSwitch">Aktif</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+              <%= f.submit "Güncelle", class: "btn btn-dark btn-lg px-5" %>
+              <%= link_to "İptal", admin_user_path(@user), class: "btn btn-outline-secondary btn-lg" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

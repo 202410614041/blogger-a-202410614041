@@ -1,53 +1,61 @@
 <div class="container py-5">
   <div class="row justify-content-center">
     <div class="col-lg-7">
-      <h1 class="fw-bold mb-4"><%= form_title %></h1>
-      <%= form_with model: @post, class: "needs-validation" do |form| %>
-        <div class="mb-3">
-          <%= form.label :title, "Başlık", class: "form-label fw-semibold" %>
-          <%= form.text_field :title, class: "form-control form-control-lg", placeholder: "Yazı başlığını girin..." %>
-        </div>
-        <div class="mb-3">
-          <%= form.label :article, "İçerik", class: "form-label fw-semibold" %>
-          <%= form.text_area :article, class: "form-control", rows: 10, placeholder: "Yazınızı buraya yazın..." %>
-        </div>
-        <div class="mb-4">
-          <%= form.label :status, "Durum", class: "form-label fw-semibold" %>
-          <%= form.select :status, [["Taslak", "draft"], ["Yayında", "published"], ["Pasif", "inactive"]], {}, class: "form-select" %>
-        </div>
-        <div class="mb-4">
-          <label class="form-label fw-semibold">Kategori</label>
-          <div class="border rounded p-3 bg-light">
-            <% if Category.any? %>
-              <div class="row g-2">
-                <% Category.all.each do |category| %>
-                  <div class="col-md-4">
-                    <div class="form-check">
-                      <%= check_box_tag "post[category_ids][]", category.id,
-                          @post.category_ids.include?(category.id),
-                          id: "category_#{category.id}",
-                          class: "form-check-input" %>
-                      <label class="form-check-label" for="category_<%= category.id %>">
-                        <span class="badge bg-dark me-1"><%= category.code %></span>
-                        <%= category.name %>
-                      </label>
-                    </div>
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="fw-bold mb-4"><%= form_title %></h1>
+          <%= form_with model: @post do |form| %>
+            <div class="mb-3">
+              <%= form.label :title, t("posts.form.title"), class: "form-label fw-semibold" %>
+              <%= form.text_field :title, class: "form-control form-control-lg", placeholder: t("posts.form.title_placeholder") %>
+            </div>
+            <div class="mb-3">
+              <%= form.label :article, t("posts.form.content"), class: "form-label fw-semibold" %>
+              <%= form.text_area :article, class: "form-control", rows: 10, placeholder: t("posts.form.content_placeholder") %>
+            </div>
+            <div class="mb-3">
+              <%= form.label :status, t("posts.form.status"), class: "form-label fw-semibold" %>
+              <%= form.select :status, [
+                [t("posts.status.draft"), "draft"],
+                [t("posts.status.published"), "published"],
+                [t("posts.status.inactive"), "inactive"]
+              ], {}, class: "form-select" %>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-semibold"><%= t("posts.form.category") %></label>
+              <div class="border rounded p-3 bg-light">
+                <% if Category.any? %>
+                  <div class="row g-2">
+                    <% Category.all.each do |category| %>
+                      <div class="col-md-4">
+                        <div class="form-check">
+                          <%= check_box_tag "post[category_ids][]", category.id,
+                              @post.category_ids.include?(category.id),
+                              id: "category_#{category.id}",
+                              class: "form-check-input" %>
+                          <label class="form-check-label" for="category_<%= category.id %>">
+                            <span class="badge bg-dark me-1"><%= category.code %></span>
+                            <%= category.name %>
+                          </label>
+                        </div>
+                      </div>
+                    <% end %>
                   </div>
+                <% else %>
+                  <p class="text-muted mb-0 small">
+                    <%= t("posts.form.no_category") %>
+                    <%= link_to t("posts.form.add_category"), new_category_path, class: "text-dark" %>
+                  </p>
                 <% end %>
               </div>
-            <% else %>
-              <p class="text-muted mb-0 small">
-                Henüz kategori yok.
-                <%= link_to "Kategori ekle →", new_category_path, class: "text-dark" %>
-              </p>
-            <% end %>
-          </div>
+            </div>
+            <div class="d-flex gap-2">
+              <%= form.submit t("posts.save"), class: "btn btn-dark btn-lg px-5" %>
+              <%= link_to t("posts.cancel"), posts_path, class: "btn btn-outline-secondary btn-lg" %>
+            </div>
+          <% end %>
         </div>
-        <div class="d-flex gap-2">
-          <%= form.submit "Kaydet", class: "btn btn-dark btn-lg px-5" %>
-          <%= link_to "İptal", posts_path, class: "btn btn-outline-secondary btn-lg" %>
-        </div>
-      <% end %>
+      </div>
     </div>
   </div>
 </div>

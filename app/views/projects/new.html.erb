@@ -1,11 +1,11 @@
-<% content_for :title, "Yeni Proje" %>
+<% content_for :title, t("projects.new_title") %>
 
 <div class="container py-5">
   <div class="row justify-content-center">
     <div class="col-lg-7">
       <div class="card border-0 shadow-sm">
         <div class="card-body p-4">
-          <h1 class="fw-bold mb-4">Yeni Proje</h1>
+          <h1 class="fw-bold mb-4"><%= t("projects.new_title") %></h1>
           <%= render "form" %>
         </div>
       </div>

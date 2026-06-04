@@ -1,31 +1,119 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  navbar:
+    home: "Home"
+    posts: "Posts"
+    projects: "My Projects"
+    categories: "Categories"
+    about: "About"
+    new_post: "New Post"
+
+  footer:
+    tagline: "A sleek and simple blog platform. Share your ideas with the world."
+    links: "Links"
+    follow: "Follow Us"
+    follow_desc: "Follow us on social media."
+    rights: "All rights reserved."
+    made_with: "Made with ❤️"
+
+  home:
+    hero_title: "Share Your Ideas with the World"
+    hero_desc: "Write, publish and connect with your readers on Blogger A."
+    explore: "Explore Posts"
+    new_post: "Write New Post"
+    recent_posts: "Recent Posts"
+    no_posts: "No published posts yet."
+    first_post: "Write your first post!"
+    read_more: "Read More →"
+
+  posts:
+    title: "All Posts"
+    new: "New Post"
+    new_title: "New Post"
+    edit_title: "Edit Post"
+    show_title: "Post Detail"
+    no_posts: "No posts yet."
+    first_post: "Write your first post!"
+    view: "View"
+    edit: "Edit"
+    delete: "Delete"
+    back: "← Go Back"
+    save: "Save"
+    cancel: "Cancel"
+    confirm_delete: "Are you sure you want to delete this post?"
+    deleted: "Post deleted."
+    form:
+      title: "Title"
+      title_placeholder: "Enter post title..."
+      content: "Content"
+      content_placeholder: "Write your post here..."
+      status: "Status"
+      category: "Category"
+      no_category: "No categories yet."
+      add_category: "Add category →"
+    status:
+      published: "Published"
+      draft: "Draft"
+      inactive: "Inactive"
+
+  categories:
+    title: "Categories"
+    new: "New Category"
+    new_title: "New Category"
+    edit_title: "Edit Category"
+    no_categories: "No categories yet."
+    first: "Create your first category!"
+    view: "View"
+    edit: "Edit"
+    delete: "Delete"
+    back: "← Go Back"
+    save: "Save"
+    cancel: "Cancel"
+    confirm_delete: "Are you sure you want to delete this category?"
+    posts_title: "Posts in This Category"
+    no_posts: "No posts in this category yet."
+    add_post: "Add new post →"
+    form:
+      name: "Category Name"
+      name_placeholder: "Enter category name..."
+      code: "Code"
+      code_placeholder: "E.g: TECH, LIFE, NEWS"
+
+  projects:
+    title: "My Projects"
+    new: "New Project"
+    new_title: "New Project"
+    edit_title: "Edit Project"
+    no_projects: "No projects yet."
+    first: "Add your first project!"
+    view: "View"
+    edit: "Edit"
+    delete: "Delete"
+    back: "← Go Back"
+    save: "Save"
+    cancel: "Cancel"
+    visit: "🔗 Visit Project"
+    confirm_delete: "Are you sure you want to delete this project?"
+    created: "Project successfully created."
+    updated: "Project successfully updated."
+    deleted: "Project deleted."
+    form:
+      name: "Project Name"
+      name_placeholder: "Enter project name..."
+      description: "Description"
+      description_placeholder: "Briefly describe the project..."
+      url: "Project URL"
+      url_placeholder: "https://..."
+      status: "Status"
+    status:
+      active: "Active"
+      completed: "Completed"
+      archived: "Archived"
+
+  about:
+    title: "About"
+    subtitle: "Everything about Blogger A"
+    what_title: "What is Blogger A?"
+    what_desc: "Blogger A is a sleek and simple blog platform designed for sharing your ideas with the world. Easily create, edit and publish your posts."
+    features_title: "Features"
+    tech_title: "Technologies"
+    explore: "Explore Posts →"

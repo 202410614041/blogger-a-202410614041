@@ -7,14 +7,9 @@
         when "draft" then "bg-secondary"
         else "bg-warning text-dark"
         end
-        badge_text = case @post.status
-        when "published" then "Yayında"
-        when "draft" then "Taslak"
-        else "Pasif"
-        end
       %>
       <div class="d-flex flex-wrap gap-1 mb-3">
-        <span class="badge <%= badge_class %>"><%= badge_text %></span>
+        <span class="badge <%= badge_class %>"><%= t("posts.status.#{@post.status}") %></span>
         <% @post.categories.each do |category| %>
           <span class="badge bg-secondary"><%= category.name %></span>
         <% end %>
@@ -24,9 +19,9 @@
       <p class="fs-5 lh-lg"><%= @post.article %></p>
       <hr>
       <div class="d-flex gap-2 mt-4">
-        <%= link_to "← Geri Dön", posts_path, class: "btn btn-outline-secondary" %>
-        <%= link_to "Düzenle", edit_post_path(@post), class: "btn btn-outline-dark" %>
-        <%= button_to "Sil", @post, method: :delete, data: { turbo_confirm: "Bu yazıyı silmek istediğine emin misin?" }, class: "btn btn-outline-danger" %>
+        <%= link_to t("posts.back"), posts_path, class: "btn btn-outline-secondary" %>
+        <%= link_to t("posts.edit"), edit_post_path(@post), class: "btn btn-outline-dark" %>
+        <%= button_to t("posts.delete"), @post, method: :delete, data: { turbo_confirm: t("posts.confirm_delete") }, class: "btn btn-outline-danger" %>
       </div>
     </div>
   </div>

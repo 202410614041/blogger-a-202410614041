@@ -11,25 +11,18 @@
             when "completed" then "bg-primary"
             else "bg-secondary"
             end
-            badge_text = case @project.status
-            when "active" then "Aktif"
-            when "completed" then "Tamamlandı"
-            else "Arşivlendi"
-            end
           %>
-          <span class="badge <%= badge_class %> mb-3 fs-6"><%= badge_text %></span>
+          <span class="badge <%= badge_class %> mb-3 fs-6"><%= t("projects.status.#{@project.status}") %></span>
           <h1 class="fw-bold mb-3"><%= @project.name %></h1>
           <p class="fs-5 text-muted lh-lg"><%= @project.description %></p>
           <% if @project.url.present? %>
-            <a href="<%= @project.url %>" target="_blank" class="btn btn-outline-dark mt-2">
-              🔗 Projeye Git
-            </a>
+            <a href="<%= @project.url %>" target="_blank" class="btn btn-outline-dark mt-2"><%= t("projects.visit") %></a>
           <% end %>
           <hr class="mt-4">
           <div class="d-flex gap-2 mt-3">
-            <%= link_to "← Geri Dön", projects_path, class: "btn btn-outline-secondary" %>
-            <%= link_to "Düzenle", edit_project_path(@project), class: "btn btn-outline-dark" %>
-            <%= button_to "Sil", @project, method: :delete, data: { turbo_confirm: "Bu projeyi silmek istediğine emin misin?" }, class: "btn btn-outline-danger" %>
+            <%= link_to t("projects.back"), projects_path, class: "btn btn-outline-secondary" %>
+            <%= link_to t("projects.edit"), edit_project_path(@project), class: "btn btn-outline-dark" %>
+            <%= button_to t("projects.delete"), @project, method: :delete, data: { turbo_confirm: t("projects.confirm_delete") }, class: "btn btn-outline-danger" %>
           </div>
         </div>
       </div>

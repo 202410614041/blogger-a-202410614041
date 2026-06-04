@@ -1,0 +1,74 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4 p-md-5">
+          <h2 class="fw-bold mb-4">Profili Düzenle</h2>
+
+          <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+            <%= render "devise/shared/error_messages", resource: resource %>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <%= f.label :firstname, "Ad", class: "form-label fw-semibold" %>
+                <%= f.text_field :firstname, autocomplete: "given-name", class: "form-control" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :lastname, "Soyad", class: "form-label fw-semibold" %>
+                <%= f.text_field :lastname, autocomplete: "family-name", class: "form-control" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :username, "Kullanıcı Adı", class: "form-label fw-semibold" %>
+                <%= f.text_field :username, autocomplete: "username", class: "form-control" %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :gender, "Cinsiyet", class: "form-label fw-semibold" %>
+                <%= f.select :gender, [["Belirtmek istemiyorum", "secret"], ["Erkek", "male"], ["Kadın", "female"]], {}, class: "form-select" %>
+              </div>
+              <div class="col-12">
+                <%= f.label :email, "E-posta", class: "form-label fw-semibold" %>
+                <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control" %>
+                <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+                  <small class="text-muted">Onay bekleniyor: <%= resource.unconfirmed_email %></small>
+                <% end %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :password, "Yeni Şifre", class: "form-label fw-semibold" %>
+                <small class="text-muted d-block mb-1">Değiştirmek istemiyorsan boş bırak</small>
+                <%= f.password_field :password, autocomplete: "new-password", class: "form-control", placeholder: "••••••••" %>
+                <% if @minimum_password_length %>
+                  <small class="text-muted">En az <%= @minimum_password_length %> karakter</small>
+                <% end %>
+              </div>
+              <div class="col-md-6">
+                <%= f.label :password_confirmation, "Şifre Tekrar", class: "form-label fw-semibold" %>
+                <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control", placeholder: "••••••••" %>
+              </div>
+              <div class="col-12">
+                <%= f.label :current_password, "Mevcut Şifre", class: "form-label fw-semibold" %>
+                <small class="text-muted d-block mb-1">Değişiklikleri onaylamak için gerekli</small>
+                <%= f.password_field :current_password, autocomplete: "current-password", class: "form-control", placeholder: "••••••••" %>
+              </div>
+            </div>
+
+            <div class="d-grid mt-4">
+              <%= f.submit "Güncelle", class: "btn btn-dark btn-lg" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm border-danger">
+        <div class="card-body p-4">
+          <h5 class="fw-bold text-danger mb-2">Hesabı Sil</h5>
+          <p class="text-muted small mb-3">Bu işlem geri alınamaz. Tüm verileriniz silinecektir.</p>
+          <%= button_to "Hesabımı Sil", registration_path(resource_name), data: { confirm: "Emin misin?", turbo_confirm: "Hesabını silmek istediğine emin misin?" }, method: :delete, class: "btn btn-outline-danger btn-sm" %>
+        </div>
+      </div>
+
+      <div class="text-center mt-3">
+        <%= link_to "← Geri Dön", :back, class: "text-muted small" %>
+      </div>
+    </div>
+  </div>
+</div>

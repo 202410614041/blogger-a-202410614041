@@ -1,0 +1,37 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5">
+          <h2 class="fw-bold text-center mb-1">Giriş Yap</h2>
+          <p class="text-muted text-center mb-4">Hesabına giriş yap</p>
+
+          <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+            <div class="mb-3">
+              <%= f.label :email, "E-posta", class: "form-label fw-semibold" %>
+              <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control form-control-lg", placeholder: "ornek@mail.com" %>
+            </div>
+
+            <div class="mb-3">
+              <%= f.label :password, "Şifre", class: "form-label fw-semibold" %>
+              <%= f.password_field :password, autocomplete: "current-password", class: "form-control form-control-lg", placeholder: "••••••••" %>
+            </div>
+
+            <% if devise_mapping.rememberable? %>
+              <div class="mb-3 form-check">
+                <%= f.check_box :remember_me, class: "form-check-input" %>
+                <%= f.label :remember_me, "Beni hatırla", class: "form-check-label text-muted" %>
+              </div>
+            <% end %>
+
+            <div class="d-grid mt-4">
+              <%= f.submit "Giriş Yap", class: "btn btn-dark btn-lg" %>
+            </div>
+          <% end %>
+
+          <%= render "devise/shared/links" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
