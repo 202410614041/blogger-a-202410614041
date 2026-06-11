@@ -8,7 +8,7 @@ class CategoriesController < ApplicationController
 
   # GET /categories/1 or /categories/1.json
   def show
-    @posts = @category.posts
+    @posts = @category.posts.merge(Post.visible_to(current_user))
   end
 
   # GET /categories/new

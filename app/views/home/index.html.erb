@@ -1,10 +1,14 @@
-<section class="bg-dark text-white py-5">
-  <div class="container text-center py-5">
-    <h1 class="display-4 fw-bold mb-3"><%= t("home.hero_title") %></h1>
-    <p class="lead text-white-50 mb-4"><%= t("home.hero_desc") %></p>
-    <div class="d-flex justify-content-center gap-3">
-      <%= link_to t("home.explore"), posts_path, class: "btn btn-light btn-lg px-4" %>
-      <%= link_to t("home.new_post"), new_post_path, class: "btn btn-outline-light btn-lg px-4" %>
+<section class="hero-section text-white py-5" style="background-image: url('<%= asset_path("books.jpg") %>');">
+  <div class="hero-overlay">
+    <div class="container text-center py-5">
+      <h1 class="display-4 fw-bold mb-3"><%= t("home.hero_title") %></h1>
+      <p class="lead text-white-50 mb-4"><%= t("home.hero_desc") %></p>
+      <div class="d-flex justify-content-center gap-3">
+        <%= link_to t("home.explore"), posts_path, class: "btn btn-light btn-lg px-4" %>
+        <% if user_signed_in? %>
+          <%= link_to t("home.new_post"), new_user_post_path(current_user), class: "btn btn-outline-light btn-lg px-4" %>
+        <% end %>
+      </div>
     </div>
   </div>
 </section>
@@ -24,7 +28,7 @@
                 <p class="card-text text-muted"><%= truncate(post.article, length: 120) %></p>
               </div>
               <div class="card-footer bg-transparent border-0">
-                <%= link_to t("home.read_more"), post_path(post), class: "btn btn-sm btn-dark" %>
+                <%= link_to t("home.read_more"), user_post_path(post.user, post), class: "btn btn-sm btn-dark" %>
               </div>
             </div>
           </div>
@@ -33,7 +37,9 @@
     <% else %>
       <div class="text-center py-5 text-muted">
         <p class="fs-5"><%= t("home.no_posts") %></p>
-        <%= link_to t("home.first_post"), new_post_path, class: "btn btn-dark" %>
+        <% if user_signed_in? %>
+          <%= link_to t("home.first_post"), new_user_post_path(current_user), class: "btn btn-dark" %>
+        <% end %>
       </div>
     <% end %>
   </div>

@@ -20,8 +20,10 @@
       <hr>
       <div class="d-flex gap-2 mt-4">
         <%= link_to t("posts.back"), posts_path, class: "btn btn-outline-secondary" %>
-        <%= link_to t("posts.edit"), edit_post_path(@post), class: "btn btn-outline-dark" %>
-        <%= button_to t("posts.delete"), @post, method: :delete, data: { turbo_confirm: t("posts.confirm_delete") }, class: "btn btn-outline-danger" %>
+        <% if current_user == @user %>
+          <%= link_to t("posts.edit"), edit_user_post_path(@user, @post), class: "btn btn-outline-dark" %>
+          <%= button_to t("posts.delete"), user_post_path(@user, @post), method: :delete, data: { turbo_confirm: t("posts.confirm_delete") }, class: "btn btn-outline-danger" %>
+        <% end %>
       </div>
     </div>
   </div>

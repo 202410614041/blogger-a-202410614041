@@ -15,9 +15,15 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "home#index"
-  resources :posts
+  resources :posts, only: [:index]
 
   namespace :admin do
     resources :users, only: [:index, :show, :edit, :update, :destroy]
+    resources :posts, only: [:index, :destroy]
+  end
+
+  scope ":user_id", as: "user" do
+    resource :profile, only: [:new, :create, :show, :edit, :update]
+    resources :posts
   end
 end

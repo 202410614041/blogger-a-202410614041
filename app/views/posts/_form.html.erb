@@ -4,7 +4,7 @@
       <div class="card border-0 shadow-sm">
         <div class="card-body p-4">
           <h1 class="fw-bold mb-4"><%= form_title %></h1>
-          <%= form_with model: @post do |form| %>
+          <%= form_with model: @post, url: (@post.persisted? ? user_post_path(@user, @post) : user_posts_path(@user)) do |form| %>
             <div class="mb-3">
               <%= form.label :title, t("posts.form.title"), class: "form-label fw-semibold" %>
               <%= form.text_field :title, class: "form-control form-control-lg", placeholder: t("posts.form.title_placeholder") %>

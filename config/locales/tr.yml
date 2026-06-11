@@ -6,6 +6,7 @@ tr:
     categories: "Kategoriler"
     about: "Hakkında"
     new_post: "Yeni Yazı"
+    my_profile: "Profilim"
 
   footer:
     tagline: "Şık ve basit blog platformu. Fikirlerinizi dünyayla paylaşın."
@@ -41,6 +42,7 @@ tr:
     cancel: "İptal"
     confirm_delete: "Bu yazıyı silmek istediğine emin misin?"
     deleted: "Yazı silindi."
+    not_authorized: "Bu işlem için yetkiniz yok."
     form:
       title: "Başlık"
       title_placeholder: "Yazı başlığını girin..."
@@ -108,6 +110,27 @@ tr:
       active: "Aktif"
       completed: "Tamamlandı"
       archived: "Arşivlendi"
+
+  profiles:
+    new_title: "Profil Oluştur"
+    edit_title: "Profili Düzenle"
+    about: "Hakkında"
+    edit: "Profili Düzenle"
+    save: "Kaydet"
+    cancel: "İptal"
+    no_bio: "Henüz bir biyografi eklenmemiş."
+    no_profile: "Bu kullanıcının henüz bir profili yok."
+    not_authorized: "Bu işlem için yetkiniz yok."
+    created: "Profil oluşturuldu."
+    updated: "Profil güncellendi."
+    form:
+      bio: "Hakkında"
+      bio_placeholder: "Kendinden bahset..."
+      github: "GitHub"
+      twitter: "Twitter / X"
+      linkedin: "LinkedIn"
+      image: "Profil Resmi (URL)"
+      image_placeholder: "https://..."
 
   about:
     title: "Hakkında"

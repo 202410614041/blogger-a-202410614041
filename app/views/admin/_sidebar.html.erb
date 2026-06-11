@@ -1,0 +1,33 @@
+<aside class="admin-sidebar text-white p-3 d-flex flex-column">
+  <%= link_to "Blogger A", root_path, class: "navbar-brand fw-bold fs-4 text-white text-decoration-none mb-4 d-block" %>
+
+  <div class="text-uppercase small text-white-50 fw-semibold mb-2 px-2">Yönetim</div>
+  <ul class="nav nav-pills flex-column gap-1 mb-4">
+    <li class="nav-item">
+      <%= link_to admin_users_path, class: "nav-link text-white #{'active' if controller_name == 'users'}" do %>
+        <i class="bi bi-people me-2"></i> Kullanıcılar
+      <% end %>
+    </li>
+    <li class="nav-item">
+      <%= link_to admin_posts_path, class: "nav-link text-white #{'active' if controller_name == 'posts'}" do %>
+        <i class="bi bi-journal-text me-2"></i> Tüm Blog Kayıtları
+      <% end %>
+    </li>
+  </ul>
+
+  <div class="mt-auto">
+    <hr class="border-secondary">
+    <ul class="nav nav-pills flex-column gap-1">
+      <li class="nav-item">
+        <%= link_to edit_user_profile_path(current_user), class: "nav-link text-white" do %>
+          <i class="bi bi-person-circle me-2"></i> Profil Güncelle
+        <% end %>
+      </li>
+      <li class="nav-item">
+        <%= link_to root_path, class: "nav-link text-white" do %>
+          <i class="bi bi-box-arrow-left me-2"></i> Siteye Dön
+        <% end %>
+      </li>
+    </ul>
+  </div>
+</aside>

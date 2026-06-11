@@ -29,9 +29,40 @@ $box-shadow:    0 4px 16px rgba(27,67,50,.12);
 }
 .navbar-brand { letter-spacing: .5px; }
 
+// ── Admin paneli ───────────────────────────────────────────────────────────
+.admin-layout {
+  min-height: 100vh;
+}
+.admin-sidebar {
+  width: 240px;
+  min-width: 240px;
+  background-color: #1b4332;
+}
+.admin-sidebar .nav-link {
+  border-radius: .5rem;
+  opacity: .85;
+}
+.admin-sidebar .nav-link:hover {
+  background-color: rgba(255,255,255,.08);
+  opacity: 1;
+}
+.admin-sidebar .nav-link.active {
+  background-color: #2d6a4f;
+  opacity: 1;
+}
+
 // ── Hero ───────────────────────────────────────────────────────────────────
 .bg-dark {
   background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%) !important;
+}
+
+.hero-section {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.hero-overlay {
+  background: linear-gradient(135deg, rgba(27,67,50,.85) 0%, rgba(45,106,79,.75) 100%);
 }
 
 // ── Kartlar ────────────────────────────────────────────────────────────────

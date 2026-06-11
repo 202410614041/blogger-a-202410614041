@@ -1,7 +1,9 @@
 <div class="container py-5">
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h1 class="fw-bold mb-0"><%= t("posts.title") %></h1>
-    <%= link_to t("posts.new"), new_post_path, class: "btn btn-dark" %>
+    <% if user_signed_in? %>
+      <%= link_to t("posts.new"), new_user_post_path(current_user), class: "btn btn-dark" %>
+    <% end %>
   </div>
 
   <% if @posts.any? %>
@@ -27,9 +29,11 @@
               <p class="card-text text-muted"><%= truncate(post.article, length: 100) %></p>
             </div>
             <div class="card-footer bg-transparent border-top d-flex gap-2">
-              <%= link_to t("posts.view"), post_path(post), class: "btn btn-sm btn-dark" %>
-              <%= link_to t("posts.edit"), edit_post_path(post), class: "btn btn-sm btn-outline-secondary" %>
-              <%= button_to t("posts.delete"), post, method: :delete, data: { turbo_confirm: t("posts.confirm_delete") }, class: "btn btn-sm btn-outline-danger" %>
+              <%= link_to t("posts.view"), user_post_path(post.user, post), class: "btn btn-sm btn-dark" %>
+              <% if current_user == post.user %>
+                <%= link_to t("posts.edit"), edit_user_post_path(post.user, post), class: "btn btn-sm btn-outline-secondary" %>
+                <%= button_to t("posts.delete"), user_post_path(post.user, post), method: :delete, data: { turbo_confirm: t("posts.confirm_delete") }, class: "btn btn-sm btn-outline-danger" %>
+              <% end %>
             </div>
           </div>
         </div>
@@ -38,7 +42,9 @@
   <% else %>
     <div class="text-center py-5 text-muted">
       <p class="fs-5"><%= t("posts.no_posts") %></p>
-      <%= link_to t("posts.first_post"), new_post_path, class: "btn btn-dark" %>
+      <% if user_signed_in? %>
+        <%= link_to t("posts.first_post"), new_user_post_path(current_user), class: "btn btn-dark" %>
+      <% end %>
     </div>
   <% end %>
 </div>

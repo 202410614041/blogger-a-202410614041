@@ -1,8 +1,13 @@
 class PostsController < ApplicationController
+  before_action :authenticate_user!, except: %i[index show]
+  before_action :set_user, except: [:index]
   before_action :set_post, only: %i[show edit update destroy]
+  before_action :authorize_user!, only: %i[new create edit update destroy]
+  before_action :authorize_view!, only: [:show]
+
   # Tüm postları listelediğin yer (Geri gidince buraya gelir)
   def index
-    @posts = Post.all
+    @posts = Post.visible_to(current_user)
   end
 
   # Sadece tek bir postu gösterdiğin yer
@@ -10,13 +15,13 @@ class PostsController < ApplicationController
   end
 
   def new
-    @post = Post.new
+    @post = @user.posts.new
   end
 
   def create
-    @post = current_user.posts.new(post_params)
+    @post = @user.posts.new(post_params)
     if @post.save
-      redirect_to @post
+      redirect_to user_post_path(@user, @post)
     else
       render :new
     end
@@ -27,7 +32,7 @@ class PostsController < ApplicationController
 
   def update
     if @post.update(post_params)
-      redirect_to @post
+      redirect_to user_post_path(@user, @post)
     else
       render :edit
     end
@@ -43,9 +48,19 @@ class PostsController < ApplicationController
     params.require(:post).permit(:title, :article, :status, category_ids: [])
   end
 
-  def set_post
-    @post = Post.find(params[:id])
+  def set_user
+    @user = User.friendly.find(params[:user_id])
   end
 
+  def set_post
+    @post = @user.posts.find(params[:id])
+  end
 
+  def authorize_user!
+    redirect_to root_path, alert: t("posts.not_authorized") unless current_user == @user
+  end
+
+  def authorize_view!
+    raise ActiveRecord::RecordNotFound unless @post.published? || current_user == @post.user || current_user&.admin?
+  end
 end

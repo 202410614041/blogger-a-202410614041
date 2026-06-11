@@ -36,7 +36,7 @@
         <% if user_signed_in? %>
           <!-- Yeni Yazı butonu -->
           <li class="nav-item me-2">
-            <%= link_to t("navbar.new_post"), new_post_path, class: "btn btn-outline-light btn-sm" %>
+            <%= link_to t("navbar.new_post"), new_user_post_path(current_user), class: "btn btn-outline-light btn-sm" %>
           </li>
           <!-- Kullanıcı dropdown -->
           <li class="nav-item dropdown">
@@ -58,6 +58,7 @@
                 <li><%= link_to "⚙️ Admin Paneli", admin_users_path, class: "dropdown-item" %></li>
                 <li><hr class="dropdown-divider"></li>
               <% end %>
+              <li><%= link_to t("navbar.my_profile"), user_profile_path(current_user), class: "dropdown-item" %></li>
               <li><%= link_to "Profili Düzenle", edit_user_registration_path, class: "dropdown-item" %></li>
               <li>
                 <%= button_to "Çıkış Yap", destroy_user_session_path, method: :delete, class: "dropdown-item text-danger border-0 bg-transparent w-100 text-start" %>
